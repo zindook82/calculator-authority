@@ -2,9 +2,8 @@ import { createMDX } from 'fumadocs-mdx/next';
 import type { NextConfig } from 'next';
 
 const withMDX = createMDX();
-
-const nextConfig: NextConfig = {
-  /* config options here */
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   images: {
     remotePatterns: [
       {
@@ -13,6 +12,9 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+
+  // optional: silence your earlier warning
+  allowedDevOrigins: ['localhost', '192.168.1.127'],
 };
 
-export default withMDX(nextConfig);
+module.exports = nextConfig;

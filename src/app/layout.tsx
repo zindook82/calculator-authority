@@ -22,6 +22,9 @@ const azeretMono = Azeret_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
+  ),
   title: {
     default: 'Plasma - Modern Next.js Template',
     template: '%s | Plasma',
@@ -99,13 +102,14 @@ export default function RootLayout({
           defaultTheme="dark"
           disableTransitionOnChange
         >
+          
           <RootProvider
-            search={{
-              options: {
-                type: 'static',
-              },
-            }}
+            search={process.env.NODE_ENV === 'production'
+            ? { options: { type: 'static' } }
+            : undefined}
           >
+
+          
             {/* Background Blur */}
             <div className="bg-background/10 absolute inset-0 z-[-2] backdrop-blur-[85px] will-change-transform md:backdrop-blur-[170px]" />
             {/* Noise Background */}
