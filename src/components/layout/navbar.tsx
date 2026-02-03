@@ -1,5 +1,5 @@
 'use client';
-import { Clock, Cpu } from 'lucide-react';
+import { Calculator, Clock, Cpu } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
@@ -41,8 +41,15 @@ export const NAV_LINKS = [
         description: 'This is a subtext that explains a part of the item',
         icon: Cpu,
       },
+       {
+        label: 'Calculators',
+        href: '/calculators',
+        description: 'This is a test location for building the calculators',
+        icon: Calculator,
+      },
     ],
   },
+  { label: 'Calculators', href: '/calculators' },
   { label: 'Company', href: '/about' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Download', href: '/download' },
